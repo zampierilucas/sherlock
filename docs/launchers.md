@@ -479,6 +479,13 @@ Has following fields of its own:
 
 ## Emoji Picker
 
+<div align="center" style="text-align:center; border-radius:10px;">
+  <picture>
+    <img alt="emoji picker" width="100%" src="assets/EmojiPicker.svg">
+  </picture>
+</div>
+<br>
+
 ```json
 {
     "name": "Emoji Picker",
