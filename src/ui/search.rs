@@ -771,6 +771,13 @@ impl UserBindHandler {
             }
         }
     }
+    pub fn unset_handler(&mut self) {
+        if let Some(inner) = self.inner.upgrade() {
+            if let Some(id) = self.signal_id.take() {
+                inner.disconnect(id);
+            }
+        }
+    }
     pub fn set_binds(
         &mut self,
         binds: Option<Vec<SherlockRowBind>>,

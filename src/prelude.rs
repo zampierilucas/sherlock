@@ -193,6 +193,8 @@ impl SherlockNav for ListView {
                 let custom_binds = selected.binds();
                 if let Some(id) = handler.set_binds(custom_binds, selected.downgrade()) {
                     handler.set_handler(id);
+                } else {
+                    handler.unset_handler();
                 }
             }
             self.context_action(context_model);
