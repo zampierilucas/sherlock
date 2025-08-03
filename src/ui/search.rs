@@ -789,7 +789,7 @@ impl UserBindHandler {
         }
         let inner = self.inner.upgrade()?;
 
-        inner.connect_key_pressed({
+        let id = inner.connect_key_pressed({
             move |_, key, _, mods| {
                 if let Some(bind) = binds
                     .iter()
@@ -808,7 +808,7 @@ impl UserBindHandler {
                 false.into()
             }
         });
-        None
+        Some(id)
     }
     pub fn get_controller(&self) -> Option<EventControllerKey> {
         self.inner.upgrade()
